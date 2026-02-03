@@ -1,0 +1,1133 @@
+:root {
+  --primary: #2563eb;
+  --primary-light: #3b82f6;
+  --primary-dark: #1d4ed8;
+  --secondary: #7c3aed;
+  --accent: #06b6d4;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --dark: #111827;
+  --dark-light: #1f2937;
+  --light: #f9fafb;
+  --gray: #6b7280;
+  --gray-light: #e5e7eb;
+  --border: #d1d5db;
+  --card-bg: #ffffff;
+  --sidebar-bg: #1e293b;
+  --sidebar-text: #f1f5f9;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.05);
+  --radius: 8px;
+  --radius-lg: 12px;
+  --transition: all 0.2s ease;
+}
+
+/* Main Content */
+.um-main-content {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* Top Bar */
+.um-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.um-top-bar h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.um-top-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.um-btn {
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.um-btn-sm {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.um-btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.um-btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.um-btn-secondary {
+  background: white;
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.um-btn-secondary:hover {
+  background: #f3f4f6;
+  border-color: var(--primary-light);
+}
+
+.um-btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.um-btn-danger:hover {
+  background: #dc2626;
+}
+
+.um-btn-success {
+  background: var(--success);
+  color: white;
+}
+
+.um-btn-success:hover {
+  background: #059669;
+}
+
+/* Main Content Card */
+.um-main-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.um-card-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.um-card-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.um-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.um-search-box {
+  position: relative;
+}
+
+/* .um-search-box input {
+  padding: 10px 16px 10px 40px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  width: 240px;
+  font-size: 14px;
+  transition: var(--transition);
+} */
+
+.um-search-box input,.um-controls select{
+ 
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  border-radius: 12px;
+  width: 100%;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.um-search-box input:focus,.um-controls select {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+/* .um-search-box input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+} */
+
+.um-search-box i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray);
+}
+
+/* Custom Calendar Styling - Enhanced */
+.um-calendar-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.um-calendar-input-wrapper {
+  position: relative;
+  width: 150px;
+}
+
+.um-calendar-input-wrapper i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.um-calendar-field {
+  padding: 10px 16px 10px 40px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  width: 100%;
+  cursor: pointer;
+  background: white;
+  transition: var(--transition);
+  color: var(--dark);
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  z-index: 1;
+  height: 40px;
+}
+
+.um-calendar-field:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.um-calendar-field:hover {
+  border-color: var(--primary-light);
+}
+
+.um-calendar-field::placeholder {
+  color: var(--gray);
+}
+
+/* Hide the default calendar picker and create custom one */
+.um-calendar-field::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.um-calendar-field::-moz-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 3;
+}
+
+/* Custom calendar dropdown styling */
+.um-calendar-field:focus::-webkit-calendar-picker-indicator {
+  background: transparent;
+}
+
+/* Custom date display styling */
+.um-calendar-field[value] {
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.um-calendar-field[value]:focus {
+  background: white;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Calendar icon animation */
+.um-calendar-input-wrapper:hover i {
+  color: var(--primary-dark);
+  transform: translateY(-50%) scale(1.1);
+  transition: var(--transition);
+}
+
+.um-date-separator {
+  color: var(--gray);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Filter Bar */
+.um-filter-bar {
+  padding: 16px 24px;
+  background: #f9fafb;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.um-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.um-filter-label {
+  font-size: 14px;
+  color: var(--gray);
+  font-weight: 500;
+}
+
+/* Animated Dropdowns */
+.um-filter-select {
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: white;
+  font-size: 14px;
+  color: var(--dark);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  min-width: 140px;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  padding-right: 30px;
+}
+
+.um-filter-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  transform: translateY(-1px);
+}
+
+.um-filter-select:hover {
+  border-color: var(--primary-light);
+}
+
+/* Table */
+.um-table-container {
+  overflow-x: auto;
+}
+
+.um-user-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.um-user-table th {
+  padding: 16px 24px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--gray);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: #f9fafb;
+  border-bottom: 1px solid var(--border);
+}
+
+.um-user-table td {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.um-user-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.um-user-table tbody tr.um-selected-row {
+  background: #eff6ff;
+}
+
+/* User Cell */
+.um-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.um-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: white;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.um-user-info h4 {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.um-user-info p {
+  font-size: 13px;
+  color: var(--gray);
+}
+
+/* Status Badge */
+.um-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.um-status-badge:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.um-status-active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.um-status-active:before {
+  background: #10b981;
+}
+
+.um-status-inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.um-status-inactive:before {
+  background: #ef4444;
+}
+
+.um-status-new {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.um-status-new:before {
+  background: #3b82f6;
+}
+
+/* Action Buttons */
+.um-action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.um-action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--gray);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.um-action-btn:hover {
+  background: #f3f4f6;
+  color: var(--dark);
+}
+
+.um-action-btn.um-edit-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.um-action-btn.um-delete-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.um-action-btn.um-message-btn:hover {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* Checkbox */
+.um-checkbox-cell {
+  width: 20px;
+}
+
+.um-checkbox-ui {
+  width: 25px;
+  height: 25px;
+  border-radius: 4px;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.um-checkbox-ui.um-checked {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.um-checkbox-ui.um-checked:after {
+  content: '✓';
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Selection Bar */
+.um-selection-bar {
+  padding: 16px 24px;
+  background: #eff6ff;
+  border-bottom: 1px solid var(--border);
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.um-selection-bar.um-active {
+  display: flex;
+}
+
+.um-selection-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.um-selection-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Pagination */
+.um-pagination {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.um-pagination-info {
+  font-size: 14px;
+  color: var(--gray);
+}
+
+.um-pagination-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.um-pagination-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--dark);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.um-pagination-btn:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.um-pagination-btn.um-active-page {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.um-pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Modals */
+.um-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.um-modal-overlay.um-modal-active {
+  display: flex;
+}
+
+.um-modal-content {
+  background: white;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 500px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: umModalSlideIn 0.3s ease;
+  -webkit-border-radius:;
+  -moz-border-radius:;
+  -ms-border-radius:;
+  -o-border-radius:;
+}
+
+@keyframes umModalSlideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.um-modal-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.um-modal-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.um-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--gray);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.um-modal-close:hover {
+  background: #f3f4f6;
+  color: var(--dark);
+}
+
+.um-modal-body {
+  padding: 24px;
+}
+
+.um-modal-footer {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Form Elements */
+.um-form-group {
+  margin-bottom: 20px;
+}
+
+.um-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--dark);
+}
+
+.um-form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.um-form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* WhatsApp Style Message Modal */
+.um-message-modal {
+  max-width: 800px !important;
+}
+
+.um-message-header {
+  background: #075e54;
+  padding: 15px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.um-message-header i {
+  font-size: 20px;
+}
+
+.um-message-header h3 {
+  color: white;
+  margin: 0;
+}
+
+.um-recipient-options {
+  display: flex;
+  gap: 20px;
+ 
+  padding: 20px;
+  background: #f0f2f5;
+}
+
+.um-recipient-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.um-recipient-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #075e54;
+}
+
+.um-recipient-option label {
+  color: #333;
+  font-weight: 500;
+}
+
+/* WhatsApp Style Recipient Area */
+.um-recipient-area {
+  background: white;
+  padding:0px  20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.um-recipient-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  min-height: 60px;
+}
+
+.um-recipient-placeholder {
+  color: #666;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.um-recipient-placeholder i {
+  color: #075e54;
+}
+
+.um-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #25d366;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  animation: umTagIn 0.2s ease;
+}
+
+@keyframes umTagIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.um-tag-remove {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 10px;
+  transition: var(--transition);
+}
+
+.um-tag-remove:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.um-recipient-count {
+  font-size: 13px;
+  color: #666;
+  padding: 0 5px;
+}
+
+/* WhatsApp Style Message Input */
+.um-message-input-area {
+  padding: 20px;
+  background: #f0f2f5;
+}
+
+.um-message-input-container {
+  position: relative;
+  
+}
+
+.um-message-input {
+  width: 100%;
+  padding: 16px 50px 16px 16px;
+  border-radius: 24px;
+  border: 1px solid #e0e0e0;
+  font-size: 14px;
+  min-height: 120px;
+  resize: vertical;
+  transition: var(--transition);
+  font-family: 'Inter', sans-serif;
+  background: white;
+}
+
+.um-message-input:focus {
+  outline: none;
+  border-color: #25d366;
+  box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.1);
+}
+
+.um-message-input-actions {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 12px;
+}
+
+.um-message-action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #25d366;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.um-message-action-btn:hover {
+  background: #1da851;
+  transform: scale(1.05);
+}
+
+.um-message-action-btn.um-attach-btn {
+  background: #128c7e;
+}
+
+.um-message-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0 0;
+  border-top: 1px solid #e0e0e0;
+}
+
+.um-char-count {
+  font-size: 13px;
+  color: #666;
+}
+
+.um-char-count.um-warning-count {
+  color: #f59e0b;
+}
+
+.um-char-count.um-danger-count {
+  color: #ef4444;
+}
+
+/* WhatsApp Style User Select */
+.um-user-select {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 24px;
+  border: 1px solid #e0e0e0;
+  background: white;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition: var(--transition);
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23075e54'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 20px;
+  padding-right: 40px;
+}
+
+.um-user-select:focus {
+  outline: none;
+  border-color: #25d366;
+  box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.1);
+}
+
+/* Delete Confirmation Modal */
+.um-delete-modal {
+  max-width: 450px !important;
+}
+
+.um-delete-header {
+  background: #fee2e2;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.um-delete-header i {
+  color: #ef4444;
+  font-size: 28px;
+}
+
+.um-delete-header h3 {
+  color: #991b1b;
+  margin: 0;
+}
+
+.um-delete-body {
+  padding: 24px;
+  text-align: center;
+}
+
+.um-delete-body i {
+  font-size: 64px;
+  color: #ef4444;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.um-delete-body h4 {
+  font-size: 18px;
+  color: var(--dark);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.um-delete-body p {
+  color: var(--gray);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.um-user-to-delete {
+  color: var(--dark);
+  font-weight: 600;
+  background: #f9fafb;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.um-delete-footer {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Toast */
+.um-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: white;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1001;
+  transform: translateX(100px);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  border-left: 4px solid var(--success);
+}
+
+.um-toast.um-toast-active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.um-toast i {
+  font-size: 20px;
+  color: var(--success);
+}
+
+.um-toast-content h4 {
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.um-toast-content p {
+  font-size: 13px;
+  color: var(--gray);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .um-main-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .um-top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .um-top-actions {
+    width: 100%;
+  }
+  
+  .um-controls {
+    width: 100%;
+  }
+  
+  .um-search-box input {
+    width: 100%;
+  }
+  
+  .um-modal-content {
+    margin: 10px;
+  }
+  
+  .um-selection-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .um-selection-actions {
+    width: 100%;
+  }
+  
+  .um-selection-actions .um-btn {
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .um-calendar-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .um-date-separator {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .um-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .um-filter-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .um-pagination {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .um-pagination-controls {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incense ERP – Secure Access</title>
+
+<style>
+:root{
+  --bg:#030712;
+  --glass:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.18);
+  --glow:#22c55e;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+}
+
+*{box-sizing:border-box;font-family:Segoe UI,system-ui}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(600px at 20% 10%, #052e16, transparent),
+    radial-gradient(600px at 80% 90%, #022c22, transparent),
+    var(--bg);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  color:var(--text);
+}
+
+/* floating glow */
+body::before{
+  content:"";
+  position:absolute;
+  inset:-40%;
+  background:conic-gradient(from 180deg,var(--glow),transparent,transparent);
+  opacity:.08;
+  animation:spin 30s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 3D stage */
+.stage{
+  perspective:1400px;
+}
+
+/* Card */
+.card{
+  width:420px;
+  max-width:92vw;
+  padding:2.2rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02));
+  border:1px solid var(--border);
+  border-radius:26px;
+  backdrop-filter:blur(25px);
+  box-shadow:
+    0 40px 80px rgba(0,0,0,.7),
+    inset 0 0 40px rgba(34,197,94,.15);
+  transform-style:preserve-3d;
+  transition:transform .15s ease;
+}
+
+/* depth layers */
+.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:26px;
+  box-shadow:0 0 60px rgba(34,197,94,.35);
+  opacity:.4;
+  pointer-events:none;
+}
+
+/* Header */
+.brand{
+  text-align:center;
+  margin-bottom:2rem;
+  transform:translateZ(50px);
+}
+.brand h1{
+  margin:0;
+  font-size:2rem;
+  letter-spacing:.5px;
+}
+.brand p{
+  margin:.3rem 0 0;
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+/* Inputs */
+.field{
+  position:relative;
+  margin-bottom:1.4rem;
+  transform:translateZ(40px);
+}
+.field input{
+  width:100%;
+  padding:15px 14px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:rgba(0,0,0,.35);
+  color:var(--text);
+  font-size:1rem;
+  outline:none;
+}
+.field label{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  pointer-events:none;
+  transition:.25s;
+  background:var(--bg);
+  padding:0 6px;
+}
+.field input:focus+label,
+.field input:not(:placeholder-shown)+label{
+  top:-7px;
+  font-size:.75rem;
+  color:var(--glow);
+}
+
+/* Button */
+button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:16px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:#022c22;
+  box-shadow:0 20px 40px rgba(34,197,94,.4);
+  transform:translateZ(45px);
+  transition:.25s;
+}
+button:hover{
+  transform:translateZ(60px) scale(1.02);
+}
+
+/* Switch */
+.switch{
+  margin-top:1.4rem;
+  text-align:center;
+  font-size:.9rem;
+  color:var(--muted);
+  transform:translateZ(30px);
+}
+.switch span{
+  color:var(--glow);
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* forms */
+#signup{display:none}
+
+/* mobile */
+@media(max-width:480px){
+  .card{padding:1.6rem}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stage">
+  <div class="card" id="card">
+
+    <div class="brand">
+      <h1>🌿 Incense ERP</h1>
+      <p>Luxury fragrance management</p>
+    </div>
+
+    <!-- LOGIN -->
+    <form id="login">
+      <div class="field">
+        <input required placeholder=" ">
+        <label>Email / Mobile</label>
+      </div>
+      <div class="field">
+        <input type="password" required placeholder=" ">
+        <label>Password</label>
+      </div>
+      <button>Login</button>
+      <div class="switch">
+        New here? <span onclick="toggle()">Create account</span>
+      </div>
+    </form>
+
+    <!-- SIGNUP -->
+    <form id="signup">
+      <div class="field">
+        <input required placeholder=" ">
+        <label>Full Name</label>
+      </div>
+      <div class="field">
+        <input required placeholder=" ">
+        <label>Mobile Number</label>
+      </div>
+      <div class="field">
+        <input type="password" required placeholder=" ">
+        <label>Password</label>
+      </div>
+      <button>Sign Up</button>
+      <div class="switch">
+        Have account? <span onclick="toggle()">Login</span>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<script>
+/* 3D tilt */
+const card=document.getElementById("card");
+document.addEventListener("mousemove",e=>{
+  const x=(window.innerWidth/2-e.clientX)/30;
+  const y=(window.innerHeight/2-e.clientY)/30;
+  card.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+/* switch */
+function toggle(){
+  login.style.display = login.style.display==="none"?"block":"none";
+  signup.style.display = signup.style.display==="none"?"block":"none";
+}
+</script>
+
+</body>
+</html>
